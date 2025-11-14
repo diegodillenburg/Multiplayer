@@ -110,14 +110,14 @@ namespace Multiplayer.Client.Patches
             Type[] intTypes = Enumerable.Repeat(typeof(int), numOfInts).ToArray();
 
             // Look for a pre-compiled int,int,… overload (only exists on some runtimes)
-            MethodInfo method = HashCodeType.GetMethod("Combine", BindingFlags.Public | BindingFlags.Static, binder: null, types: intTypes, modifiers: null);
+            MethodInfo method = HashCodeType.GetMethod(nameof(HashCode.Combine), BindingFlags.Public | BindingFlags.Static, binder: null, types: intTypes, modifiers: null);
             if (method != null)
                 return method;   // good – no generics involved
 
             // Fall back to the generic definition and close it for <int,…,int>
             MethodInfo genericMethod = HashCodeType.GetMethods(BindingFlags.Public | BindingFlags.Static)
                                  .First(x =>
-                                    x.Name == "Combine" &&
+                                    x.Name == nameof(HashCode.Combine) &&
                                     x.IsGenericMethodDefinition &&
                                     x.GetGenericArguments().Length == numOfInts);
 
