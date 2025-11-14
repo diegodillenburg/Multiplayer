@@ -140,9 +140,12 @@ namespace Multiplayer.Client.Patches
     }
 
     [EarlyPatch]
-    [HarmonyPatch(typeof(PatchClassProcessor), "ProcessPatchJob")]
+    [HarmonyPatch(typeof(PatchClassProcessor))]
     static class HarmonyMeasurePatchTime
     {
+        static MethodBase TargetMethod() =>
+            AccessTools.Method(typeof(PatchClassProcessor), "ProcessPatchJob");
+
         static void Prefix(ref double __state)
         {
             __state = Multiplayer.harmonyWatch.ElapsedMillisDouble();

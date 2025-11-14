@@ -33,13 +33,16 @@ public static class Patch_Alert_SlavesUnsuppressed_Targets
 	}
 }
 
-// Fixing "Abandoned baby" warning , often appearing for other players babies, when they are beign fed. 
+// Fixing "Abandoned baby" warning , often appearing for other players babies, when they are beign fed.
 // You will not get abandoned warning: (baby from other faction without the same faction adult)
 // for (other) player owned babies at all, unless it's happened directly on YOUR base.
 // Example: someone catapulted their baby on your map. Your own babies get a different set of warning, which works fine.
-[HarmonyPatch(typeof(Alert_AbandonedBaby), "AbandonedBabies")]
+[HarmonyPatch(typeof(Alert_AbandonedBaby))]
 public static class Patch_Alert_AbandonedBaby_MultifactionWarning
 {
+	static System.Reflection.MethodBase TargetMethod() =>
+		AccessTools.PropertyGetter(typeof(Alert_AbandonedBaby), nameof(Alert_AbandonedBaby.AbandonedBabies));
+
 	public static void Postfix(ref List<Pawn> __result)
 	{
 		if (!MP.IsInMultiplayer) return;
